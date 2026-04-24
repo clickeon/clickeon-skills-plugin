@@ -1,0 +1,42 @@
+{
+  "name": "clickeon-skills",
+  "version": "0.1.0",
+  "description": "Clickeon team plugin — vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key.",
+  "author": {
+    "name": "Clickeon",
+    "url": "https://clickeon.com"
+  },
+  "license": "MIT",
+  "keywords": ["clickeon", "vault", "obsidian", "skills", "knowledge"],
+  "userConfig": {
+    "gateway_key": {
+      "type": "string",
+      "title": "Clickeon Gateway Key",
+      "description": "Your Clickeon gateway key (ask Daniel). Format: gw_...",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "gw-vault": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp-gw.clickeon.com/mcp-sse/vault/sse",
+        "--header",
+        "Authorization: Bearer ${user_config.gateway_key}"
+      ]
+    },
+    "gw-skills": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp-gw.clickeon.com/mcp-sse/skill_loader/sse",
+        "--header",
+        "Authorization: Bearer ${user_config.gateway_key}"
+      ]
+    }
+  }
+}
