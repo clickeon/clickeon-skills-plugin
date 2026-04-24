@@ -9,7 +9,7 @@ All traffic routes through `mcp-gw.clickeon.com` using your personal gateway key
 
 ## Install
 
-Requires Claude Code (Cowork or Desktop). Web and mobile are not supported yet.
+Requires Claude Code Desktop (Mac/Windows app) or the Claude Code CLI. Cowork (claude.ai/code web sessions), IDE extensions, and mobile do not support the `/plugin` command.
 
 ```bash
 /plugin marketplace add clickeon/clickeon-skills-plugin
@@ -77,7 +77,7 @@ You cannot bypass the gateway from this plugin. Writes to the vault go through G
 - No writes to the vault (teammate access is read-only by design)
 - No access to Paperclip agent operations
 - No LightRAG semantic search (Daniel-only today — may be added later)
-- No Claude Code Web support (Cowork + Desktop only)
+- No Cowork / Claude Code Web / mobile support — those environments don't run the `/plugin` command
 
 ## Support
 
