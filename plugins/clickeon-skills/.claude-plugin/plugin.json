@@ -1,22 +1,13 @@
 {
   "name": "clickeon-skills",
-  "version": "0.1.1",
-  "description": "Clickeon team plugin — vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key.",
+  "version": "0.2.0",
+  "description": "Clickeon team plugin — vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key. Reads CLICKEON_GW_KEY from your system environment — set it once via scripts/setup-windows.ps1 or scripts/setup-mac.sh before installing the plugin.",
   "author": {
     "name": "Clickeon",
     "url": "https://clickeon.com"
   },
   "license": "MIT",
   "keywords": ["clickeon", "vault", "obsidian", "skills", "knowledge"],
-  "userConfig": {
-    "gateway_key": {
-      "type": "string",
-      "title": "Clickeon Gateway Key",
-      "description": "Your Clickeon gateway key (ask Daniel). Format: gw_...",
-      "sensitive": true,
-      "required": true
-    }
-  },
   "mcpServers": {
     "gw-vault": {
       "command": "npx",
@@ -28,7 +19,7 @@
         "Authorization: Bearer ${GW_KEY}"
       ],
       "env": {
-        "GW_KEY": "${user_config.gateway_key}"
+        "GW_KEY": "${CLICKEON_GW_KEY}"
       }
     },
     "gw-skills": {
@@ -41,7 +32,7 @@
         "Authorization: Bearer ${GW_KEY}"
       ],
       "env": {
-        "GW_KEY": "${user_config.gateway_key}"
+        "GW_KEY": "${CLICKEON_GW_KEY}"
       }
     }
   }
