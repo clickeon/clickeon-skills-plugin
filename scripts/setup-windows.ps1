@@ -1,17 +1,17 @@
-# Clickeon Skills Plugin — Windows Setup
+# Clickeon Skills Plugin - Windows Setup
 #
 # Sets the CLICKEON_GW_KEY environment variable persistently in your Windows
 # user profile so the clickeon-skills plugin can authenticate against
-# mcp-gw.clickeon.com without ever prompting you for credentials.
+# mcp-gw.clickeon.com without prompting for credentials.
 #
 # Usage (PowerShell, no admin needed):
 #   ./scripts/setup-windows.ps1
 #
 # After it finishes:
 #   1. Close every Claude Desktop / Cowork / Claude Code window.
-#   2. Reopen — the plugin will pick up the new env var on next launch.
+#   2. Reopen - the plugin picks up the new env var on next launch.
 #
-# To rotate or remove the key later, re-run this script (or run it with -Remove).
+# To rotate or remove the key later, re-run this script with -Remove.
 
 [CmdletBinding()]
 param(
@@ -29,10 +29,10 @@ if ($Remove) {
 }
 
 Write-Host ""
-Write-Host "Clickeon Skills Plugin — Windows Setup" -ForegroundColor Cyan
+Write-Host "Clickeon Skills Plugin - Windows Setup" -ForegroundColor Cyan
 Write-Host "----------------------------------------"
 Write-Host ""
-Write-Host "Paste your Clickeon gateway key (starts with gw_) and press Enter."
+Write-Host "Paste your Clickeon gateway key (begins with gw_) and press Enter."
 Write-Host "The key will not be displayed as you type."
 Write-Host ""
 
@@ -48,7 +48,7 @@ if ([string]::IsNullOrWhiteSpace($key)) {
 
 if ($key -notlike 'gw_*') {
     Write-Host ""
-    Write-Host "Warning: key does not start with 'gw_'. Saving anyway." -ForegroundColor Yellow
+    Write-Host "Warning: key does not begin with 'gw_'. Saving anyway." -ForegroundColor Yellow
     Write-Host "If the plugin fails to connect, double-check the key with Daniel." -ForegroundColor Yellow
 }
 
@@ -59,7 +59,7 @@ Write-Host "Saved $VarName to your User environment." -ForegroundColor Green
 Write-Host ""
 Write-Host "Next steps:"
 Write-Host "  1. Close every open Claude Desktop / Cowork / Claude Code window."
-Write-Host "  2. Reopen — the plugin reads the env var on launch."
+Write-Host "  2. Reopen - the plugin reads the env var on launch."
 Write-Host "  3. Install or reinstall the clickeon-skills plugin."
 Write-Host "  4. Test with: /clickeon-skills:logs last week"
 Write-Host ""
