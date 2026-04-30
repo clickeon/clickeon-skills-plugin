@@ -9,14 +9,46 @@ All traffic routes through `mcp-gw.clickeon.com` using your personal gateway key
 
 ## Install
 
-Requires Claude Code Desktop (Mac/Windows app) or the Claude Code CLI. Cowork (claude.ai/code web sessions), IDE extensions, and mobile do not support the `/plugin` command.
+Works with Claude Code (CLI + Desktop) AND Claude Cowork (Desktop). One install path, two steps.
 
+### Step 1 — set your gateway key as an environment variable (one time, per machine)
+
+The plugin reads `CLICKEON_GW_KEY` from your system environment. Run the script for your OS once with your gateway key (ask Daniel for yours):
+
+**Windows** (PowerShell, no admin needed):
+```powershell
+git clone https://github.com/clickeon/clickeon-skills-plugin
+cd clickeon-skills-plugin
+./scripts/setup-windows.ps1
+```
+
+**macOS** (Terminal):
+```bash
+git clone https://github.com/clickeon/clickeon-skills-plugin
+cd clickeon-skills-plugin
+bash scripts/setup-mac.sh
+```
+
+Each script asks for your `gw_...` key, sets it persistently in your user environment (Windows) or your shell rc + `launchctl` (Mac), and exits.
+
+After running the script, **fully quit and relaunch** Claude Desktop / Cowork / Code so they inherit the new env var.
+
+### Step 2 — install the plugin
+
+**Claude Code CLI / Desktop**:
 ```bash
 /plugin marketplace add clickeon/clickeon-skills-plugin
 /plugin install clickeon-skills@clickeon-skills
 ```
 
-On install you'll be prompted for a **gateway key**. Ask Daniel for yours. The key is stored securely (`sensitive: true`) and is never written to a config file in plaintext.
+**Claude Cowork** (Desktop):
+- Customize → `+` next to "Personal plugins" → Create plugin → Add marketplace → paste `https://github.com/clickeon/clickeon-skills-plugin`
+
+The plugin no longer prompts for a key on install. It picks up `CLICKEON_GW_KEY` from your environment automatically.
+
+### Rotating or removing the key
+
+Re-run the same script with a new key to overwrite, or with `-Remove` (Windows) / `--remove` (Mac) to clear it.
 
 ## What's inside
 
