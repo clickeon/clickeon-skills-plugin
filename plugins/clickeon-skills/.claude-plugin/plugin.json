@@ -1,7 +1,7 @@
 {
   "name": "clickeon-skills",
-  "version": "0.2.0",
-  "description": "Clickeon team plugin — vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key. Reads CLICKEON_GW_KEY from your system environment — set it once via scripts/setup-windows.ps1 or scripts/setup-mac.sh before installing the plugin.",
+  "version": "0.3.0",
+  "description": "Clickeon team plugin - vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key. Reads CLICKEON_GW_KEY from your system environment - set it once via scripts/setup-windows.ps1 or scripts/setup-mac.sh before installing the plugin.",
   "author": {
     "name": "Clickeon",
     "url": "https://clickeon.com"
@@ -10,30 +10,18 @@
   "keywords": ["clickeon", "vault", "obsidian", "skills", "knowledge"],
   "mcpServers": {
     "gw-vault": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp-gw.clickeon.com/mcp-sse/vault/sse",
-        "--header",
-        "Authorization: Bearer ${GW_KEY}"
-      ],
-      "env": {
-        "GW_KEY": "${CLICKEON_GW_KEY}"
-      }
+        "${CLAUDE_PLUGIN_ROOT}/bin/run-bridge.js",
+        "vault"
+      ]
     },
     "gw-skills": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp-gw.clickeon.com/mcp-sse/skill_loader/sse",
-        "--header",
-        "Authorization: Bearer ${GW_KEY}"
-      ],
-      "env": {
-        "GW_KEY": "${CLICKEON_GW_KEY}"
-      }
+        "${CLAUDE_PLUGIN_ROOT}/bin/run-bridge.js",
+        "skill_loader"
+      ]
     }
   }
 }
