@@ -59,6 +59,9 @@ Re-run the same script with a new key to overwrite, or with `-Remove` (Windows) 
 - **`gw-skills` MCP** — skill catalog discovery
   - `list_skills(role?)`
   - `get_skill_detail(skill_name, include_references?)`
+- **`gw-apify` MCP** — run Apify scraping actors via the gateway (role-gated: `sales`/`founder`/`test` only; other roles get a permission error)
+  - `call-actor(actor, input)` — run any actor (e.g. `harvestapi/linkedin-profile-scraper`) and get its dataset items
+  - `search-actors` / `add-actor` / `fetch-actor-details`
 - **`knowledge-router` skill** — vault-first routing contract. Claude auto-searches the vault before answering any substantive question.
 - **Slash commands**:
   - `/vault <query> [folder]` — search the vault directly
