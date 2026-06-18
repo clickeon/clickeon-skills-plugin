@@ -1,0 +1,33 @@
+{
+  "name": "clickeon-dev-workflow",
+  "version": "0.1.0",
+  "description": "Developer workflow for Clickeon engineers. Bundles /plan, /grill-me, /execute, /handoff slash commands plus warning hooks that nudge the standard plan -> grill -> execute -> review loop. Required for role=developer. Warn-only mode (does not block).",
+  "author": {
+    "name": "Clickeon",
+    "email": "daniel@clickeon.com"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/version-check.sh" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/warn-execute-without-grill.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/warn-pr-without-review.sh" }
+        ]
+      }
+    ]
+  }
+}
