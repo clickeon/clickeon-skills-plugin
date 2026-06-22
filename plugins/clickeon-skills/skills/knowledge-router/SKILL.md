@@ -27,7 +27,7 @@ Order is non-negotiable: **vault → skills → general**.
 
 ## Why vault first
 
-A teammate asking "what did we decide about broker verification for WikiFX?" does not need a skill. The answer lives in `Decisions/` or `Clients/`. Skill-first routing wastes tokens and misses the obvious answer. Vault-first routing treats the skill catalog as one possible answer, not the default frame.
+A teammate asking "what did we decide about broker verification for a given client?" does not need a skill. The answer lives in `Decisions/` or `Clients/`. Skill-first routing wastes tokens and misses the obvious answer. Vault-first routing treats the skill catalog as one possible answer, not the default frame.
 
 ## Tools available
 

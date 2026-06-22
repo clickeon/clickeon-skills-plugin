@@ -1,6 +1,6 @@
 {
   "name": "clickeon-skills",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Clickeon team plugin - vault knowledge access (Priority #1) + skill catalog discovery (Priority #2). Routes through mcp-gw.clickeon.com using your personal gateway key. Reads CLICKEON_GW_KEY from your system environment - set it once via scripts/setup-windows.ps1 or scripts/setup-mac.sh before installing the plugin.",
   "author": {
     "name": "Clickeon",
