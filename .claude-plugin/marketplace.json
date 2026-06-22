@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Clickeon team plugin — vault knowledge access first, skill discovery second. Routes through mcp-gw.clickeon.com with a per-user gateway key.",
-    "version": "0.1.1"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "clickeon-skills",
       "source": "./plugins/clickeon-skills",
       "description": "Vault search + read (Priority #1) and skill catalog discovery (Priority #2). Requires a gateway key from Daniel — prompted once on install.",
-      "version": "0.1.1",
+      "version": "0.4.1",
       "strict": false
     }
   ]
